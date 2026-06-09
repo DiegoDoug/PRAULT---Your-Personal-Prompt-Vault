@@ -1,0 +1,16 @@
+.kbd {
+  font-family: var(--font-mono);
+  font-size: var(--fs-11);
+  line-height: 1;
+  border-radius: var(--r-chip);
+  padding: 2px 5px;
+  background: var(--kbd-bg);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+/* on a saturated accent fill */
+.onAccent {
+  background: rgba(0, 0, 0, 0.22);
+  border-color: transparent;
+  color: inherit;
+}

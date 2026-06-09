@@ -1,0 +1,4 @@
+# Allow esbuild (used by Vite) to run its install script so fresh installs —
+# including Docker builds — can compile the app reproducibly.
+allowBuilds:
+  esbuild: true

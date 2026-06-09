@@ -1,0 +1,10 @@
+node_modules
+dist
+server
+.git
+.env
+.env.local
+.env.*.local
+*.log
+.claude
+repomix-output.xml

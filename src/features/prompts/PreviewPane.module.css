@@ -1,0 +1,283 @@
+.pane {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  animation: paneIn 0.16s ease-out;
+}
+@keyframes paneIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+.header {
+  padding: var(--sp-6) var(--sp-6) var(--sp-4);
+  border-bottom: 1px solid var(--border);
+}
+.title {
+  font-size: var(--fs-20);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: var(--lh-tight);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  font-size: var(--fs-12);
+  color: var(--text-faint);
+}
+.dot {
+  opacity: 0.5;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--sp-3);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-6);
+  border-bottom: 1px solid var(--border);
+}
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: 36px;
+  min-width: 148px;
+  padding: 0 var(--sp-4);
+  background: var(--accent);
+  border: none;
+  border-radius: var(--r-ctrl);
+  color: var(--accent-fg);
+  font-weight: 600;
+  font-size: var(--fs-13);
+  transition:
+    filter 0.12s ease,
+    background 0.18s ease,
+    transform 0.08s ease;
+}
+.primary:hover {
+  filter: brightness(1.08);
+}
+.primary:active {
+  transform: scale(0.97);
+}
+.primary.copied {
+  background: var(--success);
+}
+/* secondary action tier — one shared low-weight container so it reads
+   deliberately below Copy without competing */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-ctrl);
+  overflow: hidden;
+}
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 var(--sp-3);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: var(--fs-13);
+}
+.ghost + .ghost {
+  border-left: 1px solid var(--border);
+}
+.ghost:hover {
+  color: var(--text);
+  background: var(--panel);
+}
+.count {
+  font-size: var(--fs-11);
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border-radius: var(--r-chip);
+  padding: 1px 5px;
+}
+.iconDanger {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctrl);
+  color: var(--text-faint);
+}
+.iconDanger:hover {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+.scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+}
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+.blockHead {
+  font-size: var(--fs-12);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+.outMark {
+  color: var(--success);
+  font-weight: 700;
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-13);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  border-radius: var(--r-ctrl);
+  padding: var(--sp-4);
+}
+/* the payload — what you came to copy; the primary surface of the read view */
+.payload {
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border-strong);
+}
+/* the output example — supporting evidence, deliberately recessed */
+.output {
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+  background: transparent;
+  border-left: 2px solid var(--success);
+  border-radius: 0;
+  padding-left: var(--sp-4);
+}
+.addOutput {
+  font-size: var(--fs-13);
+  color: var(--text-faint);
+  font-style: italic;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--r-ctrl);
+  padding: var(--sp-4);
+}
+.confirm {
+  padding: var(--sp-6);
+}
+.confirmTitle {
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+.confirmBody {
+  margin-top: var(--sp-2);
+  color: var(--text-muted);
+  font-size: var(--fs-13);
+}
+.removeList {
+  margin: var(--sp-2) 0 var(--sp-3);
+  padding-left: var(--sp-4);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.removeList li {
+  position: relative;
+  padding-left: var(--sp-3);
+  font-size: var(--fs-13);
+  color: var(--text-muted);
+}
+.removeList li::before {
+  content: "−";
+  position: absolute;
+  left: 0;
+  color: var(--danger);
+  font-weight: 700;
+}
+.confirmLabel {
+  display: block;
+  margin-top: var(--sp-3);
+  margin-bottom: 6px;
+  font-size: var(--fs-12);
+  color: var(--text-muted);
+}
+.confirmLabel strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+.confirmInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 var(--sp-3);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r-ctrl);
+  font-size: var(--fs-14);
+  font-family: var(--font-mono);
+}
+.confirmInput:focus-visible {
+  outline: none;
+  border-color: var(--danger);
+}
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+  margin-top: var(--sp-6);
+}
+.delConfirm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: none;
+}
+
+@media (max-width: 599px) {
+  .header {
+    padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  }
+  .actions {
+    padding: var(--sp-3) var(--sp-4);
+    flex-wrap: wrap;
+  }
+  .primary {
+    min-width: 0;
+    flex: 1;
+  }
+  .iconDanger {
+    margin-left: 0;
+  }
+  .scroll {
+    padding: var(--sp-4);
+    gap: var(--sp-4);
+  }
+}
+.delConfirm {
+  height: 36px;
+  padding: 0 var(--sp-4);
+  background: var(--danger);
+  border: none;
+  border-radius: var(--r-ctrl);
+  color: var(--danger-fg);
+  font-weight: 600;
+  font-size: var(--fs-13);
+}
+.delConfirm:hover {
+  filter: brightness(1.08);
+}

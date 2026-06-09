@@ -1,0 +1,49 @@
+# Prault — full self-hosted stack: Postgres + API server + web (nginx).
+# Quick start:
+#   cp .env.example .env   &&   edit .env to set a strong JWT_SECRET
+#   docker compose up -d --build
+#   open http://localhost:8080  (create an account on first run)
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: prault
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-prault}
+      POSTGRES_DB: prault
+    volumes:
+      - prault_db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prault"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  server:
+    build: ./server
+    environment:
+      DATABASE_URL: postgres://prault:${POSTGRES_PASSWORD:-prault}@db:5432/prault
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (see .env.example)}
+      NODE_ENV: production
+      PORT: "8787"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8787/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  web:
+    build: .
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      - server
+    restart: unless-stopped
+
+volumes:
+  prault_db:

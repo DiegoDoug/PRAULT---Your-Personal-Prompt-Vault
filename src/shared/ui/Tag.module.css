@@ -1,0 +1,14 @@
+.tag {
+  display: inline-block;
+  font-size: var(--fs-11);
+  border-radius: var(--r-chip);
+  padding: 2px 7px;
+  color: var(--text-muted);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+}
+.accent {
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border-color: transparent;
+}
