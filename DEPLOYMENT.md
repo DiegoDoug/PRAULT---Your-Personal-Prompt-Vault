@@ -35,18 +35,6 @@ git clone https://github.com/DiegoDoug/PRAULT---Your-Personal-Prompt-Vault.git p
 cd prault
 cp .env.example .env
 ```
-
-Edit `.env` and set the two things that matter:
-
-```bash
-# REQUIRED — sign auth tokens with a strong random secret:
-JWT_SECRET=<paste the output of the command below>
-# A database password (any non-default value):
-POSTGRES_PASSWORD=<something long>
-# Optional — host port the app is published on:
-WEB_PORT=8080
-```
-
 Generate a strong `JWT_SECRET`:
 
 ```bash
@@ -55,6 +43,16 @@ node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 openssl rand -hex 48
 ```
 
+Edit `.env` and set the two things that matter:
+
+```bash
+# REQUIRED — sign auth tokens with a strong random secret:
+JWT_SECRET=<paste the output of the command above>
+# A database password (any non-default value):
+POSTGRES_PASSWORD=<something long>
+# Optional — host port the app is published on:
+WEB_PORT=8080
+```
 Bring it up:
 
 ```bash
